@@ -13,6 +13,17 @@ async function loadNews(){
     const result =
         await response.json();
 
+    if(!Array.isArray(result)){
+
+        console.error(result);
+
+        alert(
+            "뉴스 데이터를 가져오지 못했습니다."
+        );
+
+        return;
+
+    }
 
 
     console.log(result);

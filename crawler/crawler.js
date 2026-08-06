@@ -28,24 +28,59 @@ const {
 async function crawlAll(){
 
 
+    const tasks = [
+
+        crawlTheqoo(),
+
+        crawlDogdrip(),
+
+        crawlEtoland(),
+
+        crawlRuliweb(),
+
+        crawlTodayHumor()
+
+    ];
+
+
+
     const result =
-        await Promise.all([
-
-            crawlTheqoo(),
-
-            crawlDogdrip(),
-
-            crawlEtoland(),
-
-            crawlRuliweb(),
-
-            crawlTodayHumor()
-
-        ]);
+        await Promise.allSettled(tasks);
 
 
 
-    return result.flat();
+    const news = [];
+
+
+
+    result.forEach(item=>{
+
+
+        if(item.status === "fulfilled"){
+
+
+            news.push(
+                ...item.value
+            );
+
+
+        }else{
+
+
+            console.error(
+                "crawler failed:",
+                item.reason.message
+            );
+
+
+        }
+
+
+    });
+
+
+
+    return news;
 
 
 }
@@ -53,5 +88,7 @@ async function crawlAll(){
 
 
 module.exports = {
+
     crawlAll
+
 };
