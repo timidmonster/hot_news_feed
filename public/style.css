@@ -2,66 +2,96 @@ body{
 
 margin:0;
 
-background:#f5f6f8;
-
 font-family:
 "Malgun Gothic",
+Arial,
 sans-serif;
 
+background:#f5f6f7;
+
 }
+
 
 
 header{
 
-display:flex;
-
-justify-content:space-between;
-
-padding:20px;
+height:60px;
 
 background:white;
 
+border-bottom:1px solid #ddd;
+
+display:flex;
+
+align-items:center;
+
+padding:0 20px;
+
+gap:20px;
+
 }
+
+
+
+h1{
+
+font-size:22px;
+
+}
+
+
+
+button{
+
+padding:8px 15px;
+
+cursor:pointer;
+
+}
+
 
 
 .container{
 
-display:grid;
+display:flex;
 
-grid-template-columns:
-repeat(3, 1fr);
-
-gap:20px;
-
-padding:20px;
+height:calc(100vh - 60px);
 
 }
 
-section{
+
+
+.site{
+
+flex:1;
 
 background:white;
 
-padding:20px;
+border-right:1px solid #ddd;
 
-border-radius:12px;
+padding:10px;
 
-}
-
-
-
-h2{
-
-border-bottom:1px solid #ddd;
-
-padding-bottom:10px;
+overflow-y:auto;
 
 }
 
 
 
-.card{
+.site h2{
 
-padding:12px;
+font-size:17px;
+
+border-bottom:2px solid #222;
+
+padding-bottom:8px;
+
+}
+
+
+
+.item{
+
+padding:8px 0;
 
 border-bottom:1px solid #eee;
 
@@ -69,18 +99,30 @@ border-bottom:1px solid #eee;
 
 
 
-.card a{
+.item a{
+
+display:block;
+
+font-size:13px;
 
 color:#222;
 
 text-decoration:none;
 
-font-size:15px;
+line-height:1.4;
+
+
+white-space:nowrap;
+
+overflow:hidden;
+
+text-overflow:ellipsis;
 
 }
 
 
-.card a:hover{
+
+.item a:hover{
 
 text-decoration:underline;
 

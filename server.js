@@ -1,11 +1,14 @@
 const express = require("express");
 
+
 const {
     crawlAll
-} = require("./crawler");
+} = require("./crawler/crawler");
+
 
 
 const app = express();
+
 
 
 app.use(
@@ -14,38 +17,64 @@ app.use(
 
 
 
-app.get("/api/news", async(req,res)=>{
+
+app.get(
+    "/api/news",
+    async(req,res)=>{
 
 
-    try{
+        try{
 
 
-        const result =
-            await crawlAll();
+            const result =
+                await crawlAll();
 
 
-        res.json(result);
+
+            res.json(result);
 
 
-    }catch(e){
+
+        }catch(error){
 
 
-        console.error(e);
+            console.error(error);
 
 
-        res.status(500)
-        .json({
-            error:e.message
-        });
+
+            res.status(500)
+            .json({
+
+                error:
+                error.message
+
+            });
+
+
+        }
 
 
     }
 
+);
 
-});
 
-const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-    console.log(`Server started on ${PORT}`);
-});
+
+const PORT =
+process.env.PORT || 3000;
+
+
+
+app.listen(
+    PORT,
+    ()=>{
+
+
+        console.log(
+            `Server started : ${PORT}`
+        );
+
+
+    }
+);
