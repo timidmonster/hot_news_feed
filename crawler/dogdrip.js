@@ -2,7 +2,6 @@ const axios = require("axios");
 const cheerio = require("cheerio");
 
 
-
 async function crawlDogdrip(){
 
 
@@ -13,13 +12,25 @@ async function crawlDogdrip(){
 
             {
 
-                headers: {
+                headers:{
 
                     "User-Agent":
-                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",
+
+                    "Referer":
+                    "https://www.dogdrip.net/",
+
+                    "Accept":
+                    "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
 
                     "Accept-Language":
-                    "ko-KR,ko;q=0.9"
+                    "ko-KR,ko;q=0.9,en-US;q=0.8",
+
+                    "Cache-Control":
+                    "no-cache",
+
+                    "Pragma":
+                    "no-cache"
 
                 },
 
@@ -38,11 +49,11 @@ async function crawlDogdrip(){
 
 
 
-    const result=[];
+    const result = [];
 
 
 
-    $("#main > div > div.eq.section.secontent.background-color-content > div > div.ed.board-list > ul > li")
+    $("div.ed.board-list ul li a")
     .each((i,el)=>{
 
 
@@ -51,35 +62,20 @@ async function crawlDogdrip(){
 
 
 
-        const a =
-            $(el)
-            .find("a")
-            .first();
-
-
-
-        if(!a.length)
-            return;
-
-
-
         const title =
-            a.text()
+            $(el)
+            .text()
             .trim();
 
 
 
-        if(!title)
-            return;
-
-
-
         const href =
-            a.attr("href");
+            $(el)
+            .attr("href");
 
 
 
-        if(!href)
+        if(!title || !href)
             return;
 
 
