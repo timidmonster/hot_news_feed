@@ -5,40 +5,27 @@ const cheerio = require("cheerio");
 async function crawlDogdrip(){
 
 
-    const response =
-        await axios.get(
+const url = "https://www.dogdrip.net/?mid=dogdrip&sort_index=popular";
 
-            "https://www.dogdrip.net/?mid=dogdrip&sort_index=popular",
+const response = await axios.get(url, {
+    headers: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/139.0.0.0 Safari/537.36",
+        "Referer": "https://www.dogdrip.net/",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8"
+    },
+    timeout: 10000,
+    validateStatus: () => true
+});
 
-            {
+console.log("개드립 HTTP 상태:", response.status);
+console.log("개드립 응답 서버:", response.headers.server);
+console.log("개드립 응답 내용:", String(response.data).slice(0, 500));
 
-                headers:{
+if (response.status !== 200) {
+    throw new Error(`개드립 HTTP 오류: ${response.status}`);
+}
 
-                    "User-Agent":
-                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",
-
-                    "Referer":
-                    "https://www.dogdrip.net/",
-
-                    "Accept":
-                    "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
-
-                    "Accept-Language":
-                    "ko-KR,ko;q=0.9,en-US;q=0.8",
-
-                    "Cache-Control":
-                    "no-cache",
-
-                    "Pragma":
-                    "no-cache"
-
-                },
-
-                timeout:10000
-
-            }
-
-        );
 
 
 
