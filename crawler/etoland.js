@@ -1,78 +1,26 @@
-const { getHtml } = require("./http");
 const cheerio = require("cheerio");
+const { getHtml } = require("./http");
 
-
-async function crawlEtoland(){
-
-
+// 이토렌트: 목록 30개 + 페이지 내 인기글 20개를 합쳐 40개 (페이지네이션은 서버 응답이 동일함)
+async function crawlEtoland() {
     const html = await getHtml("이토렌트", "https://etoland.co.kr/b/freebbs/list", "https://etoland.co.kr/");
     const $ = cheerio.load(html);
+    const result = [];
+    const seen = new Set();
 
-
-    const result=[];
-
-
-
-    $("span.label-m.subject")
-    .each((i,el)=>{
-
-
-        if(result.length >= 20)
-            return;
-
-
-
-        const link =
-            $(el).closest("a");
-
-
-
-        if(!link.length)
-            return;
-
-
-
-        const title =
-            $(el)
-            .text()
-            .trim();
-
-
-
-        if(!title)
-            return;
-
-
-
-        result.push({
-
-            site:"이토렌트",
-
-            title,
-
-            url:
-            new URL(
-
-                link.attr("href"),
-
-                "https://etoland.co.kr"
-
-            ).href
-
-        });
-
-
+    $("span.label-m.subject, span.body-m.subject").each((i, el) => {
+        if (result.length >= 40) return;
+        const link = $(el).closest("a");
+        const title = $(el).text().trim();
+        const href = link.attr("href");
+        if (!title || !href) return;
+        const url = new URL(href, "https://etoland.co.kr").href;
+        if (seen.has(url)) return;
+        seen.add(url);
+        result.push({ site: "이토렌트", title, url });
     });
 
-
-
     return result;
-
-
 }
 
-
-
-module.exports={
-    crawlEtoland
-};
+module.exports = { crawlEtoland };
