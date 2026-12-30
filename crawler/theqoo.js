@@ -1,4 +1,4 @@
-const axios = require("axios");
+const { getHtml } = require("./http");
 const cheerio = require("cheerio");
 
 
@@ -6,17 +6,8 @@ const cheerio = require("cheerio");
 async function crawlTheqoo(){
 
 
-    const response =
-        await axios.get(
-            "https://theqoo.net/hot"
-        );
-
-
-
-    const $ =
-        cheerio.load(
-            response.data
-        );
+    const html = await getHtml("더쿠", "https://theqoo.net/hot", "https://theqoo.net/");
+    const $ = cheerio.load(html);
 
 
 

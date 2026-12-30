@@ -1,4 +1,4 @@
-const axios = require("axios");
+const { getHtml } = require("./http");
 const cheerio = require("cheerio");
 
 
@@ -6,19 +6,8 @@ const cheerio = require("cheerio");
 async function crawlRuliweb(){
 
 
-    const response =
-        await axios.get(
-
-"https://bbs.ruliweb.com/best/humor_only?orderby=best_id"
-
-        );
-
-
-
-    const $ =
-        cheerio.load(
-            response.data
-        );
+    const html = await getHtml("루리웹", "https://bbs.ruliweb.com/best/humor_only?orderby=best_id", "https://bbs.ruliweb.com/");
+    const $ = cheerio.load(html);
 
 
 
