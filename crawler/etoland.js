@@ -1,20 +1,12 @@
-const axios = require("axios");
+const { getHtml } = require("./http");
 const cheerio = require("cheerio");
 
 
 async function crawlEtoland(){
 
 
-    const response =
-        await axios.get(
-            "https://etoland.co.kr/b/freebbs/list"
-        );
-
-
-    const $ =
-        cheerio.load(
-            response.data
-        );
+    const html = await getHtml("이토렌트", "https://etoland.co.kr/b/freebbs/list", "https://etoland.co.kr/");
+    const $ = cheerio.load(html);
 
 
     const result=[];
