@@ -12,7 +12,7 @@ async function crawlDaumCafe() {
     const result = [];
 
     $("a.popular-list__link").each((i, el) => {
-        if (result.length >= 20) return;
+        if (result.length >= 40) return;
         const title = $(el).find(".popular-list__title").first().text().trim();
         const href = $(el).attr("href");
         if (!title || !href) return;
