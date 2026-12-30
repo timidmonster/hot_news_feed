@@ -3,7 +3,7 @@ const BOX_IDS = {
     "개드립": "dogdrip",
     "이토렌트": "etoland",
     "루리웹": "ruliweb",
-    "오유": "todayhumor"
+    "다음카페": "daumcafe"
 };
 
 function renderMessage(box, text) {

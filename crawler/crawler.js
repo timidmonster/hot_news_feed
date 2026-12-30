@@ -2,14 +2,14 @@ const { crawlHumoruniv } = require("./humoruniv");
 const { crawlDogdrip } = require("./dogdrip");
 const { crawlEtoland } = require("./etoland");
 const { crawlRuliweb } = require("./ruliweb");
-const { crawlTodayHumor } = require("./todayhumor");
+const { crawlDaumCafe } = require("./daumcafe");
 
 const SOURCES = [
     { site: "웃긴대학", crawl: crawlHumoruniv },
     { site: "개드립", crawl: crawlDogdrip },
     { site: "이토렌트", crawl: crawlEtoland },
     { site: "루리웹", crawl: crawlRuliweb },
-    { site: "오유", crawl: crawlTodayHumor }
+    { site: "다음카페", crawl: crawlDaumCafe }
 ];
 
 // 방문자마다 5개 사이트를 다시 크롤링하지 않도록 사이트별로 캐시한다.
