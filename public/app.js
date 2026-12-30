@@ -1,5 +1,5 @@
 const BOX_IDS = {
-    "더쿠": "theqoo",
+    "웃긴대학": "humoruniv",
     "개드립": "dogdrip",
     "이토렌트": "etoland",
     "루리웹": "ruliweb",
