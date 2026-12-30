@@ -1,11 +1,11 @@
-const { crawlTheqoo } = require("./theqoo");
+const { crawlHumoruniv } = require("./humoruniv");
 const { crawlDogdrip } = require("./dogdrip");
 const { crawlEtoland } = require("./etoland");
 const { crawlRuliweb } = require("./ruliweb");
 const { crawlTodayHumor } = require("./todayhumor");
 
 const SOURCES = [
-    { site: "더쿠", crawl: crawlTheqoo },
+    { site: "웃긴대학", crawl: crawlHumoruniv },
     { site: "개드립", crawl: crawlDogdrip },
     { site: "이토렌트", crawl: crawlEtoland },
     { site: "루리웹", crawl: crawlRuliweb },
