@@ -9,10 +9,6 @@ sans-serif;
 
 background:#f5f6f7;
 
-height:100vh;
-
-overflow:hidden;
-
 }
 
 
@@ -75,7 +71,7 @@ border-right:1px solid #ddd;
 
 padding:10px;
 
-overflow:hidden;
+overflow-y:auto;
 
 }
 
